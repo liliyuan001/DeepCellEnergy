@@ -12,6 +12,10 @@ This repository provides:
 - MEM pathway score calculation.
 - Pathway reference embedding and calibration parameter construction.
 
+## Model Architecture
+
+![DeepCellEnergy model architecture](docs/images/DeepCellEnergy_architecture.png)
+
 ## Energy Metabolic Pathways
 
 DeepCellEnergy calculates scores for the following nine pathways:
@@ -30,6 +34,10 @@ OXPHOS denotes oxidative phosphorylation, and PPP denotes the pentose phosphate 
 
 The output scores represent transcriptome-based relative pathway activities and their combinations.
 
+## scMEM Platform
+
+To explore the cancer-specific results generated using DeepCellEnergy, visit the interactive [scMEM platform](https://bio-bigdata.hrbmu.edu.cn/scMEM/home). scMEM covers 43 cancer types and provides cellular MEM features, MEM reprogramming trajectories, and related CNV, regulatory network, prognostic, and candidate drug analyses.
+
 ## Repository Structure
 
 ```text
@@ -37,6 +45,9 @@ DeepCellEnergy/
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
+├── docs/
+│   └── images/
+│       └── DeepCellEnergy_architecture.png
 ├── DeepCellEnergy_model_data/
 │   ├── 1_map_gene_symbols_to_ensembl.py
 │   ├── 2_quality_control.py
@@ -351,7 +362,37 @@ python DeepCellEnergy_model_data/5_normalize_and_build_model_inputs.py
 
 Keep this median dictionary with the new model's resource set so that subsequent inference uses the same normalization reference.
 
-### 2. Configure and Launch Pretraining
+### 2. Optionally Rebuild EMPK Resources
+
+If you choose to rebuild EMPK resources, complete this step and configure the selected resources before launching pretraining. Otherwise, retain the supplied EMPK resources and proceed to the next step.
+
+Run:
+
+```bash
+python DeepCellEnergy_model/prior_knowledge/construction/build_empk_vectors.py
+```
+
+New resources are written to:
+
+```text
+WORK_ROOT/EMPK_construction/data/
+├── metabolic_energy_knowledge_768_complete.pickle
+└── pathway_metadata_complete.pickle
+```
+
+For training with rebuilt EMPK resources, prepare a separate project copy and place the selected files in that copy's:
+
+```text
+DeepCellEnergy_model/prior_knowledge/Energy_knowledge/
+```
+
+Set the new workflow's `REPO_ROOT` to that project copy.
+
+The training entry point obtains its gene mapping and EMPK resources through the imported model package. Changing `WORK_ROOT` alone does not select a rebuilt EMPK file.
+
+Keep the new model, gene medians, token dictionary, gene mapping, and EMPK resources together as a matching resource set.
+
+### 3. Configure and Launch Pretraining
 
 Edit `DeepCellEnergy_model/pretraining/run_pretrain.sh`:
 
@@ -396,34 +437,6 @@ WORK_ROOT/
 W&B logging is configured in offline mode.
 
 To use a newly trained model, set `CHECKPOINT_PATH` in cell inference and pathway reference construction to the appropriate saved model directory. For resuming the original training progress, pass a training checkpoint to `--resume_from_checkpoint`.
-
-### 3. Optionally Rebuild EMPK Resources
-
-Run:
-
-```bash
-python DeepCellEnergy_model/prior_knowledge/construction/build_empk_vectors.py
-```
-
-New resources are written to:
-
-```text
-WORK_ROOT/EMPK_construction/data/
-├── metabolic_energy_knowledge_768_complete.pickle
-└── pathway_metadata_complete.pickle
-```
-
-For training with rebuilt EMPK resources, prepare a separate project copy and place the selected files in that copy's:
-
-```text
-DeepCellEnergy_model/prior_knowledge/Energy_knowledge/
-```
-
-Set the new workflow's `REPO_ROOT` to that project copy.
-
-The training entry point obtains its gene mapping and EMPK resources through the imported model package. Changing `WORK_ROOT` alone does not select a rebuilt EMPK file.
-
-Keep the new model, gene medians, token dictionary, gene mapping, and EMPK resources together as a matching resource set.
 
 ## Construct New MEM Reference Resources
 
