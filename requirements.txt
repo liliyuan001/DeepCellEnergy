@@ -1,0 +1,51 @@
+# DeepCellEnergy
+# Reference environment: Python 3.9.13, Linux x86_64
+# PyTorch CUDA 12.6 build; use an NVIDIA GPU driver compatible with CUDA 12.6.
+
+--extra-index-url https://download.pytorch.org/whl/cu126
+
+# Model training and inference
+torch==2.7.0+cu126
+transformers==4.30.0
+accelerate==1.7.0
+datasets==3.6.0
+tokenizers==0.13.3
+huggingface-hub==0.31.4
+safetensors==0.5.3
+pyarrow==20.0.0
+fsspec==2025.3.0
+wandb==0.19.11
+
+# Numerical computing
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.3.3
+scikit-learn==1.6.1
+statsmodels==0.14.4
+numba==0.60.0
+llvmlite==0.43.0
+
+# Single-cell preprocessing and file formats
+scanpy==1.10.3
+anndata==0.10.9
+h5py==3.13.0
+loompy==3.0.8
+crick==0.0.6
+scikit-image==0.24.0
+umap-learn==0.5.7
+pynndescent==0.5.13
+
+# EMPK construction
+gensim==4.3.3
+
+# Visualization and Excel output
+matplotlib==3.9.4
+seaborn==0.13.2
+openpyxl==3.1.5
+
+# Utilities
+tqdm==4.67.1
+packaging==25.0
+pytz==2025.2
+PyYAML==6.0.2
+typing_extensions==4.15.0
