@@ -138,7 +138,7 @@ python -c "import torch; print(torch.__version__); print(torch.version.cuda); pr
 
 Download the DeepCellEnergy pretrained model from:
 
-**[Google Drive: DeepCellEnergy pretrained model](https://drive.google.com/drive/folders/1nPSOvxXXcVaCdu6CfOMh1cZJiHU87cvp)**
+**[Google Drive: DeepCellEnergy pretrained model](https://drive.google.com/drive/folders/1nPSOvxXXcVaCdu6CfOMh1cZJiHU87cvp?usp=sharing)**
 
 Place the downloaded files directly in:
 
